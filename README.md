@@ -14,21 +14,17 @@
 
 ### 方式一：独立插件模式（推荐，零依赖）
 
-1. 将本仓库克隆到本地（如 `E:\AI\AGY\agy-selection-translate`）。
-2. 在 Antigravity 插件目录 `~/.gemini/config/plugins/agy-selection-translate/` 中放入 `plugin.json`、`assets/logo.svg` 与 `mcp_config.json`，并将 `mcp_config.json` 指向本仓库的 `server/translate_mcp.mjs`：
-   ```json
-   {
-     "mcpServers": {
-       "agy-selection-translate": {
-         "command": "C:\\Program Files\\nodejs\\node.exe",
-         "args": [
-           "E:\\AI\\AGY\\agy-selection-translate\\server\\translate_mcp.mjs"
-         ]
-       }
-     }
-   }
-   ```
-3. 确保 Antigravity 启动快捷方式带有 `--remote-debugging-port=0`，重启 Antigravity 后在「扩展插件」中启用 **划词翻译 · Selection Translate** 即可生效。
+**一键命令安装（需已安装 `agy` CLI）：**
+
+```bash
+agy plugin install https://github.com/wsnmm3/agy-selection-translate
+```
+
+**或手动部署：**
+
+1. 将本仓库克隆到 Antigravity 插件目录 `~/.gemini/config/plugins/agy-selection-translate/`（Windows 下为 `%USERPROFILE%\.gemini\config\plugins\agy-selection-translate\`）。
+2. 确保仓库根目录自带的 `mcp_config.json`、`plugin.json`、`assets/logo.svg` 与 `server/translate_mcp.mjs` 完整存在（默认直接通过 `node server/translate_mcp.mjs` 启动）。
+3. 确保 Antigravity 启动参数带有 `--remote-debugging-port=0`，重启 Antigravity 后在「扩展插件」中启用 **划词翻译 · Selection Translate** 即可生效。
 
 ### 方式二：兼容 `theme-patch` 注入模式
 

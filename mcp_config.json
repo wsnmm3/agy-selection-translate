@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agy-selection-translate": {
+      "command": "node",
+      "args": [
+        "server/translate_mcp.mjs"
+      ]
+    }
+  }
+}
