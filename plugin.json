@@ -1,7 +1,7 @@
 {
   "name": "agy-selection-translate",
   "displayName": "划词翻译 · Selection Translate",
-  "version": "0.2.0",
+  "version": "2.0.0",
   "description": "独立的 Antigravity 划词翻译插件——选中英文先弹出「翻译」按钮，点击按需请求译文，内置 CDP 自动注入守护，零依赖 theme-patch。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

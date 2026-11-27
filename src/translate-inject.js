@@ -1,5 +1,5 @@
 (function () {
-  const VER = '0.2.0';
+  const VER = '2.0.0';
   if (typeof window.__ag_sel_translate_cleanup === 'function') {
     try {
       window.__ag_sel_translate_cleanup();

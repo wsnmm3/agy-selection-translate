@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const CSS_PATH = join(ROOT, 'src', 'translate.css');
 const JS_PATH = join(ROOT, 'src', 'translate-inject.js');
-const VER = '0.2.0';
+const VER = '2.0.0';
 const STYLE_ID = 'ag-sel-translate-style';
 
 let lastStatus = {

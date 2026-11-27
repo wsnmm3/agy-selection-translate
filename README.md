@@ -1,6 +1,6 @@
 # AGY Selection Translate（Antigravity 独立划词翻译插件）
 
-为 **Antigravity Desktop** 打造的独立划词翻译插件——**选中文本后先弹出 `翻译` 按钮，点击才发起翻译**，告别误触弹窗，支持最长 `12,000` 字符长文本分段翻译，适配浅色/深色双主题，**现已支持通过原生 Antigravity 插件 + CDP 独立运行（零依赖 `theme-patch`）**。
+为 **Antigravity Desktop** 打造的独立划词翻译插件——**选中文本后先弹出 `翻译` 按钮，点击才发起翻译**，告别误触弹窗，支持最长 `12,000` 字符长文本分段翻译，适配浅色/深色双主题，现在已支持通过原生 Antigravity 插件 + CDP 独立运行（零依赖 `theme-patch`）**（`v2.0.0`）。
 
 ## 功能特性
 
