@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import readline from 'node:readline';
@@ -9,6 +10,10 @@ const CSS_PATH = join(ROOT, 'src', 'translate.css');
 const JS_PATH = join(ROOT, 'src', 'translate-inject.js');
 const VER = '2.0.0';
 const STYLE_ID = 'ag-sel-translate-style';
+
+function calcBundleHash(cssText, jsText) {
+  return createHash('sha1').update(cssText).update('\0').update(jsText).digest('hex').slice(0, 12);
+}
 
 let lastStatus = {
   ok: true,
@@ -46,7 +51,7 @@ function cdpRpc(ws, method, params = {}) {
   });
 }
 
-async function injectIntoPage(wsUrl, cssText, jsText, force = false) {
+async function injectIntoPage(wsUrl, cssText, jsText, hash, force = false) {
   const ws = new WebSocket(wsUrl);
   await new Promise((res, rej) => {
     const t = setTimeout(() => rej(new Error('WS connect timeout')), 3000);
@@ -56,7 +61,7 @@ async function injectIntoPage(wsUrl, cssText, jsText, force = false) {
   try {
     const check = await cdpRpc(ws, 'Runtime.evaluate', {
       returnByValue: true,
-      expression: `Boolean(window.__ag_sel_translate_ver === ${JSON.stringify(VER)} && document.getElementById(${JSON.stringify(STYLE_ID)}))`,
+      expression: `Boolean(window.__ag_sel_translate_hash === ${JSON.stringify(hash)} && document.getElementById(${JSON.stringify(STYLE_ID)}))`,
     });
     if (!force && check?.result?.value === true) return false;
 
@@ -68,7 +73,7 @@ async function injectIntoPage(wsUrl, cssText, jsText, force = false) {
         (document.head || document.documentElement).appendChild(st);
       }
       st.textContent = ${JSON.stringify(cssText)};
-    })();\n${jsText}`;
+    })();\n${jsText}\nwindow.__ag_sel_translate_hash = ${JSON.stringify(hash)};`;
     await cdpRpc(ws, 'Runtime.evaluate', { returnByValue: false, expression: payload });
     return true;
   } finally {
@@ -88,12 +93,13 @@ async function syncAllPages(force = false) {
   const pages = list.filter((t) => t.type === 'page' && t.webSocketDebuggerUrl && /Antigravity/i.test(t.title || '') && !String(t.url || '').startsWith('data:'));
   const cssText = readFileSync(CSS_PATH, 'utf8');
   const jsText = readFileSync(JS_PATH, 'utf8');
+  const hash = calcBundleHash(cssText, jsText);
 
   let count = 0;
   for (const p of pages) {
     try {
-      await injectIntoPage(p.webSocketDebuggerUrl, cssText, jsText, force);
-      count++;
+      const changed = await injectIntoPage(p.webSocketDebuggerUrl, cssText, jsText, hash, force);
+      if (changed) count++;
     } catch {}
   }
   lastStatus = {
