@@ -1,0 +1,132 @@
+/* AGY Selection Translate — 独立划词翻译浮窗与触发按钮样式 */
+#ag-translate-popover {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  flex-direction: column;
+  width: max-content;
+  min-width: 180px;
+  max-width: 380px;
+  max-height: 240px;
+  border-radius: 10px;
+  background-color: rgba(255, 253, 249, 0.98);
+  color: #262422;
+  border: 1px solid rgba(31, 30, 29, 0.14);
+  box-shadow: 0 8px 24px rgba(31, 30, 29, 0.14);
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  overflow: hidden;
+}
+
+#ag-translate-popover[data-visible="1"] {
+  display: flex;
+}
+
+:is(html[data-ag-theme-mode="dark"] body, body.dark, body.theme-dark) #ag-translate-popover {
+  background-color: rgba(24, 24, 28, 0.97);
+  color: #EAEBF1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+#ag-translate-popover .ag-tr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  border-bottom: 1px solid rgba(31, 30, 29, 0.08);
+  font-size: 11px !important;
+  opacity: 0.85;
+  user-select: none;
+}
+
+:is(html[data-ag-theme-mode="dark"] body, body.dark, body.theme-dark) #ag-translate-popover .ag-tr-head {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+#ag-translate-popover .ag-tr-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#ag-translate-popover .ag-tr-btn {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.78;
+}
+
+#ag-translate-popover .ag-tr-btn:hover {
+  opacity: 1;
+  background-color: rgba(127, 127, 127, 0.16);
+}
+
+#ag-translate-popover .ag-tr-body {
+  padding: 7px 10px 9px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+#ag-translate-popover[data-state="loading"] .ag-tr-body {
+  opacity: 0.72;
+}
+
+#ag-translate-popover[data-state="error"] .ag-tr-body {
+  color: #ef4444;
+}
+
+#ag-translate-trigger-pill {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  background-color: rgba(255, 253, 249, 0.98);
+  color: #262422;
+  border: 1px solid rgba(31, 30, 29, 0.16);
+  box-shadow: 0 4px 14px rgba(31, 30, 29, 0.14);
+  transition: transform 80ms ease, background-color 120ms ease;
+}
+
+#ag-translate-trigger-pill[data-visible="1"] {
+  display: inline-flex;
+}
+
+#ag-translate-trigger-pill:hover {
+  background-color: rgba(245, 243, 238, 0.99);
+}
+
+#ag-translate-trigger-pill:active {
+  transform: translateY(0.5px);
+}
+
+:is(html[data-ag-theme-mode="dark"] body, body.dark, body.theme-dark) #ag-translate-trigger-pill {
+  background-color: rgba(24, 24, 28, 0.97);
+  color: #EAEBF1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+}
+
+:is(html[data-ag-theme-mode="dark"] body, body.dark, body.theme-dark) #ag-translate-trigger-pill:hover {
+  background-color: rgba(38, 38, 45, 0.98);
+}
