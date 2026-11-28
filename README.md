@@ -26,7 +26,11 @@ agy plugin install https://github.com/wsnmm3/agy-selection-translate
 2. 确保仓库根目录自带的 `mcp_config.json`、`plugin.json`、`assets/logo.svg` 与 `server/translate_mcp.mjs` 完整存在（默认直接通过 `node server/translate_mcp.mjs` 启动）。
 3. 确保 Antigravity 启动参数带有 `--remote-debugging-port=0`，重启 Antigravity 后在「扩展插件」中启用 **划词翻译 · Selection Translate** 即可生效。
 
-### 方式二：兼容 `theme-patch` 注入模式
+### 方式二：通过 AGY Dock 安装
+
+本插件已遵循 [`AGY-Dock`](https://github.com/haoan33/AGY-Dock) 插件规范（内置 `agy-plugin.json` 与 `--daemon` / `--stop` 无头守护模式），可直接从 Releases 下载 `wsnmm3.agy-selection-translate-v*.zip` 拖入 **AGY Dock → 我的插件** 安装，或在第三方市场一键安装。
+
+### 方式三：兼容 `theme-patch` 注入模式
 
 如果你仍在使用 [chuanban-antigravity-theme-patch](https://github.com/Anarcadia/chuanban-antigravity-theme-patch)，也可继续将根目录的 `custom.js` 与 `custom.css` 放入 `theme-patch/user/` 目录使用。
 

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "wsnmm3.agy-selection-translate",
+  "name": "划词翻译 · Selection Translate",
+  "version": "2.0.1",
+  "author": "wsnmm3",
+  "description": "独立的 Antigravity 划词翻译插件——选中英文先弹出「翻译」按钮，点击才发起翻译。",
+  "homepage": "https://github.com/wsnmm3/agy-selection-translate",
+  "type": "node-cdp",
+  "command": "node",
+  "launchArgs": [
+    "plugins\\wsnmm3.agy-selection-translate\\server\\translate_mcp.mjs",
+    "--daemon"
+  ],
+  "attachArgs": [
+    "plugins\\wsnmm3.agy-selection-translate\\server\\translate_mcp.mjs",
+    "--daemon"
+  ],
+  "stopArgs": [
+    "plugins\\wsnmm3.agy-selection-translate\\server\\translate_mcp.mjs",
+    "--stop"
+  ],
+  "processMatch": "wsnmm3.agy-selection-translate\\server\\translate_mcp.mjs",
+  "enabled": true,
+  "autoAttach": true
+}
